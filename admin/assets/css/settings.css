@@ -1,0 +1,23 @@
+.preview-image{
+    width:100%;
+    max-width:250px;
+    height:140px;
+    object-fit:cover;
+    border-radius:10px;
+    border:1px solid #ddd;
+    display:block;
+    margin:auto;
+}
+
+.preview-empty{
+    width:250px;
+    height:140px;
+    margin:auto;
+    border:2px dashed #ced4da;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:45px;
+    color:#adb5bd;
+}
