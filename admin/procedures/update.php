@@ -21,7 +21,7 @@ $conn = $db->connect();
 
 $id = (int)($_POST['id'] ?? 0);
 
-$category_id = (int)($_POST['category_id'] ?? 0);
+$field_id = (int)($_POST['field_id'] ?? 0);
 
 $title = trim($_POST['title'] ?? '');
 
@@ -45,7 +45,7 @@ if($id<=0){
 
 }
 
-if($category_id<=0){
+if($field_id<=0){
 
     die("Vui lòng chọn danh mục.");
 
@@ -66,7 +66,7 @@ try{
 
 $sql="UPDATE procedures SET
 
-category_id=?,
+field_id=?,
 
 title=?,
 
@@ -94,7 +94,7 @@ $stmt=$conn->prepare($sql);
 
 $stmt->execute([
 
-$category_id,
+$field_id,
 
 $title,
 

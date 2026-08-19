@@ -10,7 +10,7 @@ require_once "../../config/session.php";
 $db = new Database();
 $conn = $db->connect();
 $user_id = $_SESSION['admin']['id'];
-$category_id = $_POST['category_id'];
+$field_id = $_POST['field_id'];
 $title = trim($_POST['title']);
 $summary = trim($_POST['summary']);
 $content = trim($_POST['content']);
@@ -37,7 +37,7 @@ if(isset($_FILES['thumbnail']) && $_FILES['thumbnail']['error']==0){
 
 $sql = "INSERT INTO news
 (
-category_id,
+field_id,
 user_id,
 title,
 slug,
@@ -56,7 +56,7 @@ VALUES
 $stmt = $conn->prepare($sql);
 
 $stmt->execute([
-    $category_id,
+    $field_id,
     $user_id,
     $title,
     $slug,

@@ -1,0 +1,1027 @@
+/*==================================================
+LÃNH ĐẠO UBND
+==================================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Arial,Helvetica,sans-serif;
+
+    background:#f4f7fb;
+
+    color:#333;
+
+    line-height:1.8;
+
+}
+
+/*==================================================
+CONTAINER
+==================================================*/
+
+.container{
+
+    max-width:1320px;
+
+}
+
+/*==================================================
+BANNER
+==================================================*/
+
+.leadership-banner{
+
+    margin-bottom:40px;
+
+}
+
+.banner-image{
+
+    width:100%;
+
+    height:420px;
+
+    object-fit:cover;
+
+    display:block;
+
+}
+
+.banner-default{
+
+    background:linear-gradient(135deg,#0d6efd,#198754);
+
+    color:#fff;
+
+    text-align:center;
+
+    padding:90px 20px;
+
+}
+
+.banner-default h1{
+
+    font-size:44px;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+
+}
+
+.banner-default p{
+
+    font-size:20px;
+
+    max-width:800px;
+
+    margin:auto;
+
+    opacity:.95;
+
+}
+
+/*==================================================
+CARD
+==================================================*/
+
+.card{
+
+    border:none;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 20px 45px rgba(0,0,0,.12);
+
+}
+
+.card-header{
+
+    padding:18px 24px;
+
+    font-size:19px;
+
+    font-weight:700;
+
+}
+
+.card-header i{
+
+    margin-right:8px;
+
+}
+
+.card-body{
+
+    padding:28px;
+
+}
+
+/*==================================================
+TITLE
+==================================================*/
+
+h2{
+
+    font-weight:700;
+
+    color:#0d6efd;
+
+}
+
+h4{
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+h5{
+
+    font-weight:600;
+
+}
+
+p{
+
+    color:#555;
+
+    text-align:justify;
+
+}
+/*==================================================
+STATISTIC CARD
+==================================================*/
+
+.stat-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    height:100%;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 45px rgba(13,110,253,.18);
+
+}
+
+.stat-icon{
+
+    width:75px;
+
+    height:75px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:#fff;
+
+    font-size:30px;
+
+    flex-shrink:0;
+
+}
+
+.stat-content{
+
+    flex:1;
+
+}
+
+.stat-content h2{
+
+    margin:0;
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:#0d6efd;
+
+}
+
+.stat-content span{
+
+    font-size:15px;
+
+    color:#6c757d;
+
+}
+
+/*==================================================
+ẢNH LÃNH ĐẠO
+==================================================*/
+
+.leader-avatar{
+
+    width:220px;
+
+    height:220px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:6px solid #fff;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.18);
+
+    transition:.35s;
+
+}
+
+.leader-avatar:hover{
+
+    transform:scale(1.05);
+
+}
+
+.leader-avatar-sm{
+
+    width:140px;
+
+    height:140px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:5px solid #fff;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+    margin:auto;
+
+    display:block;
+
+    transition:.35s;
+
+}
+
+.leader-avatar-sm:hover{
+
+    transform:scale(1.06);
+
+}
+
+/*==================================================
+CHỦ TỊCH
+==================================================*/
+
+.table-borderless td{
+
+    padding:10px 6px;
+
+    vertical-align:middle;
+
+}
+
+.table-borderless strong{
+
+    color:#0d6efd;
+
+}
+
+/*==================================================
+CARD PHÓ CHỦ TỊCH
+==================================================*/
+
+.leader-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    text-align:center;
+
+    height:100%;
+
+    box-shadow:0 10px 28px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+}
+
+.leader-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 20px 45px rgba(0,0,0,.15);
+
+}
+
+.leader-info{
+
+    margin-top:20px;
+
+}
+
+.leader-info h4{
+
+    color:#0d6efd;
+
+    margin-bottom:8px;
+
+    font-size:24px;
+
+}
+
+.leader-info p{
+
+    font-size:15px;
+
+    color:#666;
+
+    margin-bottom:10px;
+
+}
+
+.leader-info table{
+
+    margin-top:15px;
+
+    margin-bottom:15px;
+
+}
+
+.leader-info table td{
+
+    padding:8px;
+
+}
+/*==================================================
+BẢNG DANH SÁCH LÃNH ĐẠO
+==================================================*/
+
+.table{
+
+    margin-bottom:0;
+
+    vertical-align:middle;
+
+}
+
+.table thead th{
+
+    background:#0d6efd;
+
+    color:#fff;
+
+    border:none;
+
+    text-align:center;
+
+    padding:16px;
+
+    font-size:15px;
+
+    font-weight:700;
+
+}
+
+.table tbody td{
+
+    padding:16px;
+
+    border-color:#edf2f7;
+
+    vertical-align:middle;
+
+}
+
+.table tbody tr{
+
+    transition:.3s;
+
+}
+
+.table tbody tr:hover{
+
+    background:#f8fbff;
+
+}
+
+.table tbody td:first-child{
+
+    width:70px;
+
+    text-align:center;
+
+    font-weight:bold;
+
+}
+
+.table tbody td:nth-child(2){
+
+    font-weight:600;
+
+    color:#0d6efd;
+
+}
+
+.table tbody td:nth-child(3){
+
+    text-align:center;
+
+}
+
+/*==================================================
+BADGE
+==================================================*/
+
+.badge{
+
+    font-size:13px;
+
+    padding:8px 15px;
+
+    border-radius:30px;
+
+    font-weight:600;
+
+}
+
+/*==================================================
+SIDEBAR
+==================================================*/
+
+.sidebar{
+
+    position:sticky;
+
+    top:20px;
+
+}
+
+.sidebar .card{
+
+    margin-bottom:25px;
+
+}
+
+.sidebar .card-header{
+
+    text-align:center;
+
+}
+
+.sidebar-logo{
+
+    width:120px;
+
+    height:120px;
+
+    object-fit:contain;
+
+    margin:auto;
+
+    display:block;
+
+}
+
+.sidebar h5{
+
+    margin-top:15px;
+
+    color:#0d6efd;
+
+    font-weight:700;
+
+    line-height:1.6;
+
+}
+
+.sidebar p{
+
+    margin-bottom:12px;
+
+    font-size:15px;
+
+    color:#555;
+
+}
+
+.sidebar p i{
+
+    width:24px;
+
+    color:#0d6efd;
+
+}
+
+.sidebar table td{
+
+    padding:12px 8px;
+
+}
+
+.sidebar table td:last-child{
+
+    text-align:right;
+
+    font-weight:bold;
+
+    color:#198754;
+
+}
+
+/*==================================================
+THÔNG TIN LIÊN HỆ
+==================================================*/
+
+.contact-box{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:12px;
+
+    margin-bottom:16px;
+
+}
+
+.contact-box i{
+
+    width:40px;
+
+    height:40px;
+
+    border-radius:50%;
+
+    background:#0d6efd;
+
+    color:#fff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-shrink:0;
+
+}
+
+.contact-box div{
+
+    flex:1;
+
+}
+
+/*==================================================
+GIỜ LÀM VIỆC
+==================================================*/
+
+.working-time{
+
+    list-style:none;
+
+    padding:0;
+
+    margin:0;
+
+}
+
+.working-time li{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:10px 0;
+
+    border-bottom:1px dashed #ddd;
+
+}
+
+.working-time li:last-child{
+
+    border-bottom:none;
+
+}
+
+.working-time span:first-child{
+
+    font-weight:600;
+
+}
+
+.working-time span:last-child{
+
+    color:#198754;
+
+}
+/*==================================================
+BUTTON
+==================================================*/
+
+.btn{
+
+    border-radius:10px;
+
+    padding:10px 20px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/*==================================================
+HR
+==================================================*/
+
+hr{
+
+    border:none;
+
+    border-top:1px solid #e9ecef;
+
+    margin:25px 0;
+
+}
+
+/*==================================================
+ẢNH
+==================================================*/
+
+img{
+
+    max-width:100%;
+
+}
+
+.card img{
+
+    transition:.35s;
+
+}
+
+.card img:hover{
+
+    transform:scale(1.03);
+
+}
+
+/*==================================================
+ANIMATION
+==================================================*/
+
+.card{
+
+    animation:fadeUp .6s ease;
+
+}
+
+.stat-card{
+
+    animation:fadeUp .6s ease;
+
+}
+
+.leader-card{
+
+    animation:fadeUp .8s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/*==================================================
+SCROLLBAR
+==================================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#edf2f7;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#0d6efd;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#084298;
+
+}
+
+/*==================================================
+RESPONSIVE
+==================================================*/
+
+@media(max-width:1200px){
+
+.banner-default{
+
+    padding:70px 20px;
+
+}
+
+.banner-default h1{
+
+    font-size:36px;
+
+}
+
+}
+
+@media(max-width:992px){
+
+.sidebar{
+
+    position:relative;
+
+    top:0;
+
+    margin-top:30px;
+
+}
+
+.leader-avatar{
+
+    width:180px;
+
+    height:180px;
+
+    margin-bottom:25px;
+
+}
+
+.leader-avatar-sm{
+
+    width:120px;
+
+    height:120px;
+
+}
+
+.stat-card{
+
+    margin-bottom:20px;
+
+}
+
+.card-body{
+
+    padding:20px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.banner-image{
+
+    height:260px;
+
+}
+
+.banner-default{
+
+    padding:60px 15px;
+
+}
+
+.banner-default h1{
+
+    font-size:30px;
+
+}
+
+.banner-default p{
+
+    font-size:16px;
+
+}
+
+.stat-card{
+
+    flex-direction:column;
+
+    text-align:center;
+
+}
+
+.stat-icon{
+
+    margin-bottom:10px;
+
+}
+
+.table{
+
+    font-size:14px;
+
+}
+
+.card-header{
+
+    font-size:16px;
+
+}
+
+.leader-info h4{
+
+    font-size:20px;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.container{
+
+    padding-left:15px;
+
+    padding-right:15px;
+
+}
+
+.banner-image{
+
+    height:220px;
+
+}
+
+.banner-default h1{
+
+    font-size:26px;
+
+}
+
+.banner-default p{
+
+    font-size:15px;
+
+}
+
+.card{
+
+    border-radius:12px;
+
+}
+
+.card-body{
+
+    padding:18px;
+
+}
+
+.leader-avatar{
+
+    width:150px;
+
+    height:150px;
+
+}
+
+.leader-avatar-sm{
+
+    width:100px;
+
+    height:100px;
+
+}
+
+.stat-content h2{
+
+    font-size:28px;
+
+}
+
+.sidebar-logo{
+
+    width:90px;
+
+    height:90px;
+
+}
+
+}
+
+/*==================================================
+PRINT
+==================================================*/
+
+@media print{
+
+body{
+
+    background:#fff;
+
+}
+
+.sidebar{
+
+    display:none;
+
+}
+
+.card{
+
+    box-shadow:none;
+
+    border:1px solid #ccc;
+
+}
+
+.card:hover{
+
+    transform:none;
+
+}
+
+}
+.leader-info td{
+    padding:12px 8px;
+    vertical-align:middle;
+}
+
+.leader-info td.label{
+    width:220px;
+    font-weight:700;
+    color:#444;
+    white-space:nowrap;
+}

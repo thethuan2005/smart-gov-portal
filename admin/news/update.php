@@ -15,7 +15,7 @@ $db = new Database();
 $conn = $db->connect();
 
 $id          = $_POST['id'];
-$category_id = $_POST['category_id'];
+$field_id = $_POST['field_id'];
 $title       = trim($_POST['title']);
 $summary     = trim($_POST['summary']);
 $content     = trim($_POST['content']);
@@ -49,7 +49,7 @@ if(isset($_FILES['thumbnail']) && $_FILES['thumbnail']['error']==0){
 
 $sql = "UPDATE news SET
 
-category_id=?,
+field_id=?,
 title=?,
 slug=?,
 summary=?,
@@ -64,7 +64,7 @@ $stmt = $conn->prepare($sql);
 
 $stmt->execute([
 
-$category_id,
+$field_id,
 $title,
 $slug,
 $summary,

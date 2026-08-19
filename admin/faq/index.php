@@ -1,521 +1,191 @@
 <?php
-
 error_reporting(E_ALL);
-ini_set('display_errors',1);
+ini_set('display_errors', 1);
 
 require_once "../../config/database.php";
 require_once "../../config/session.php";
 
-if(!isset($_SESSION['admin'])){
-    header("Location:../login.php");
+if (!isset($_SESSION['admin'])) {
+    header("Location: ../login.php");
     exit;
 }
 
-$db=new Database();
-$conn=$db->connect();
+$db = new Database();
+$conn = $db->connect();
 
-$limit=10;
+// Tìm kiếm & Lọc
+$keyword = trim($_GET['keyword'] ?? '');
+$limit = 10;
+$page = isset($_GET['page']) && is_numeric($_GET['page']) ? (int)$_GET['page'] : 1;
+if ($page < 1) $page = 1;
+$offset = ($page - 1) * $limit;
 
-$page=isset($_GET['page'])?(int)$_GET['page']:1;
+if ($keyword !== '') {
+    $stmtCount = $conn->prepare("SELECT COUNT(*) FROM faqs WHERE question LIKE ? OR answer LIKE ?");
+    $stmtCount->execute(["%$keyword%", "%$keyword%"]);
+    $total = $stmtCount->fetchColumn();
 
-if($page<1){
-    $page=1;
+    $stmt = $conn->prepare("SELECT * FROM faqs WHERE question LIKE :kw OR answer LIKE :kw ORDER BY id DESC LIMIT :offset, :limit");
+    $stmt->bindValue(':kw', "%$keyword%", PDO::PARAM_STR);
+    $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+    $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+    $stmt->execute();
+} else {
+    $total = $conn->query("SELECT COUNT(*) FROM faqs")->fetchColumn();
+
+    $stmt = $conn->prepare("SELECT * FROM faqs ORDER BY id DESC LIMIT :offset, :limit");
+    $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+    $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+    $stmt->execute();
 }
 
-$offset=($page-1)*$limit;
-
-$keyword=trim($_GET['keyword']??'');
-
-$category=(int)($_GET['category']??0);
-
-$status=$_GET['status']??'';
-
-$where=[];
-
-$params=[];
-
-if($keyword!=""){
-    $where[]="f.question LIKE ?";
-    $params[]="%{$keyword}%";
-}
-
-if($category>0){
-    $where[]="f.category_id=?";
-    $params[]=$category;
-}
-
-if($status!==""){
-    $where[]="f.status=?";
-    $params[]=$status;
-}
-
-$whereSql="";
-
-if(count($where)>0){
-    $whereSql=" WHERE ".implode(" AND ",$where);
-}
-
-$countSql="
-
-SELECT COUNT(*)
-
-FROM faqs f
-
-".$whereSql;
-
-$stmt=$conn->prepare($countSql);
-
-$stmt->execute($params);
-
-$total=$stmt->fetchColumn();
-
-$totalPage=ceil($total/$limit);
-
-$sql="
-
-SELECT
-
-f.*,
-
-c.category_name
-
-FROM faqs f
-
-LEFT JOIN categories c
-
-ON f.category_id=c.id
-
-".$whereSql."
-
-ORDER BY f.sort_order ASC,f.id DESC
-
-LIMIT $offset,$limit
-
-";
-
-$stmt=$conn->prepare($sql);
-
-$stmt->execute($params);
-
-$faqs=$stmt->fetchAll(PDO::FETCH_ASSOC);
-
-$categories=$conn->query("
-
-SELECT *
-
-FROM categories
-
-WHERE status=1
-
-ORDER BY category_name ASC
-
-")->fetchAll(PDO::FETCH_ASSOC);
-
+$totalPage = ceil($total / $limit);
+$faqs = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
+
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
-
-<meta charset="UTF-8">
-
-<title>Quản lý FAQ</title>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-
-<link rel="stylesheet" href="../assets/css/admin.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Hỏi đáp (FAQ)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
 </head>
-
 <body>
 
 <?php require_once "../includes/sidebar.php"; ?>
 
 <div class="main">
+    <?php require_once "../includes/header.php"; ?>
 
-<?php require_once "../includes/header.php"; ?>
+    <div class="content">
 
-<div class="content">
+        <!-- THÔNG BÁO -->
+        <?php if (isset($_GET['success'])): ?>
+            <?php if ($_GET['success'] == "add"): ?>
+                <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm">
+                    <i class="bi bi-check-circle-fill me-2"></i>Thêm câu hỏi thành công!
+                    <button class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php elseif ($_GET['success'] == "edit"): ?>
+                <div class="alert alert-warning alert-dismissible fade show border-0 shadow-sm">
+                    <i class="bi bi-pencil-square me-2"></i>Cập nhật câu hỏi thành công!
+                    <button class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php elseif ($_GET['success'] == "delete"): ?>
+                <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm">
+                    <i class="bi bi-trash-fill me-2"></i>Xóa thành công!
+                    <button class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <?php endif; ?>
+        <?php endif; ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+        <!-- HEADER -->
+        <div class="page-header mb-4 d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="page-title mb-1"><i class="bi bi-question-circle text-primary me-2"></i>Hỏi đáp (FAQ)</h2>
+                <p class="page-subtitle text-muted mb-0">Quản lý các câu hỏi thường gặp và câu trả lời giải đáp</p>
+            </div>
+            <a href="create.php" class="btn btn-primary shadow-sm">
+                <i class="bi bi-plus-circle me-1"></i>Thêm câu hỏi
+            </a>
+        </div>
 
-<h3>Quản lý Hỏi đáp (FAQ)</h3>
+        <!-- TÌM KIẾM -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body">
+                <form method="GET">
+                    <div class="row g-3">
+                        <div class="col-lg-10">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                                <input type="text" name="keyword" class="form-control" placeholder="Tìm kiếm câu hỏi hoặc câu trả lời..." value="<?= htmlspecialchars($keyword) ?>">
+                            </div>
+                        </div>
+                        <div class="col-lg-2 d-grid">
+                            <button class="btn btn-primary"><i class="bi bi-search me-1"></i>Tìm kiếm</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
 
-<a
-href="create.php"
-class="btn btn-primary">
+        <!-- BẢNG DỮ LIỆU -->
+        <div class="card shadow border-0">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0"><i class="bi bi-list-stars me-2"></i>Danh sách câu hỏi</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th width="70">ID</th>
+                            <th>CÂU HỎI</th>
+                            <th>CÂU TRẢ LỜI (TRÍCH ĐOẠN)</th>
+                            <th width="120" class="text-center">TRẠNG THÁI</th>
+                            <th width="150" class="text-center">THAO TÁC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($faqs as $row): ?>
+                        <tr>
+                            <td><strong>#<?= $row['id']; ?></strong></td>
+                            <td class="fw-bold text-dark" style="max-width: 250px;"><?= htmlspecialchars($row['question'] ?? $row['title'] ?? ''); ?></td>
+                            <td class="text-muted" style="max-width: 350px;">
+                                <?= htmlspecialchars(mb_strimwidth(strip_tags($row['answer'] ?? $row['content'] ?? ''), 0, 90, '...')) ?>
+                            </td>
+                            <td class="text-center">
+                                <?php if (!empty($row['status'])): ?>
+                                    <span class="badge rounded-pill bg-success">Hiển thị</span>
+                                <?php else: ?>
+                                    <span class="badge rounded-pill bg-secondary">Ẩn</span>
+                                <?php endif; ?>
+                            </td>
+                            <td class="text-center">
+                                <a href="edit.php?id=<?= $row['id']; ?>" class="btn btn-outline-warning btn-sm" title="Sửa">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a href="delete.php?id=<?= $row['id']; ?>" class="btn btn-outline-danger btn-sm" title="Xóa" onclick="return confirm('Bạn có chắc chắn muốn xóa câu hỏi này?')">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
 
-<i class="bi bi-plus-circle"></i>
+                        <?php if (empty($faqs)): ?>
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                <i class="bi bi-question-square display-4 d-block mb-3"></i>
+                                <h5>Chưa có câu hỏi nào</h5>
+                            </td>
+                        </tr>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
-Thêm FAQ
+        <!-- PHÂN TRANG -->
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <p class="text-muted mb-0">Hiển thị <strong><?= count($faqs) ?></strong> mục</p>
+            <?php if ($totalPage > 1): ?>
+            <nav>
+                <ul class="pagination mb-0">
+                    <?php for ($i = 1; $i <= $totalPage; $i++): ?>
+                    <li class="page-item <?= $page == $i ? 'active' : '' ?>">
+                        <a class="page-link" href="?page=<?= $i ?>&keyword=<?= urlencode($keyword) ?>"><?= $i ?></a>
+                    </li>
+                    <?php endfor; ?>
+                </ul>
+            </nav>
+            <?php endif; ?>
+        </div>
 
-</a>
-
-</div>
-<?php if(isset($_GET['success'])): ?>
-
-<div class="alert alert-success alert-dismissible fade show">
-
-<?php
-
-switch($_GET['success']){
-
-    case "add":
-        echo "Thêm FAQ thành công.";
-    break;
-
-    case "update":
-        echo "Cập nhật FAQ thành công.";
-    break;
-
-    case "delete":
-        echo "Xóa FAQ thành công.";
-    break;
-
-}
-
-?>
-
-<button
-type="button"
-class="btn-close"
-data-bs-dismiss="alert"></button>
-
-</div>
-
-<?php endif; ?>
-
-<div class="card shadow-sm mb-4">
-
-<div class="card-body">
-
-<form method="GET">
-
-<div class="row g-3">
-
-<div class="col-md-4">
-
-<label class="form-label">
-
-Câu hỏi
-
-</label>
-
-<input
-type="text"
-name="keyword"
-class="form-control"
-placeholder="Nhập câu hỏi..."
-value="<?= htmlspecialchars($keyword); ?>">
-
-</div>
-
-<div class="col-md-3">
-
-<label class="form-label">
-
-Danh mục
-
-</label>
-
-<select
-name="category"
-class="form-select">
-
-<option value="">Tất cả</option>
-
-<?php foreach($categories as $cat): ?>
-
-<option
-value="<?= $cat['id']; ?>"
-<?= $category==$cat['id']?'selected':''; ?>>
-
-<?= htmlspecialchars($cat['category_name']); ?>
-
-</option>
-
-<?php endforeach; ?>
-
-</select>
-
-</div>
-
-<div class="col-md-2">
-
-<label class="form-label">
-
-Trạng thái
-
-</label>
-
-<select
-name="status"
-class="form-select">
-
-<option value="">Tất cả</option>
-
-<option
-value="1"
-<?= $status==='1'?'selected':''; ?>>
-
-Hiển thị
-
-</option>
-
-<option
-value="0"
-<?= $status==='0'?'selected':''; ?>>
-
-Ẩn
-
-</option>
-
-</select>
-
+    </div>
 </div>
 
-<div class="col-md-3 d-flex align-items-end">
-
-<button class="btn btn-primary me-2">
-
-<i class="bi bi-search"></i>
-
-Tìm
-
-</button>
-
-<a
-href="index.php"
-class="btn btn-secondary">
-
-<i class="bi bi-arrow-repeat"></i>
-
-Làm mới
-
-</a>
-
-</div>
-
-</div>
-
-</form>
-
-</div>
-
-</div>
-
-<div class="card shadow-sm">
-
-<div class="table-responsive">
-
-<table class="table table-bordered table-hover align-middle mb-0">
-
-<thead class="table-primary">
-
-<tr>
-
-<th width="60">ID</th>
-
-<th>Câu hỏi</th>
-
-<th width="180">Danh mục</th>
-
-<th width="90">STT</th>
-
-<th width="110">Trạng thái</th>
-
-<th width="180">Thao tác</th>
-
-</tr>
-
-</thead>
-
-<tbody>
-
-<?php if(count($faqs)>0): ?>
-
-<?php foreach($faqs as $row): ?>
-
-<tr>
-
-<td><?= $row['id']; ?></td>
-
-<td><?= htmlspecialchars($row['question']); ?></td>
-
-<td><?= htmlspecialchars($row['category_name']); ?></td>
-
-<td><?= $row['sort_order']; ?></td>
-
-<td>
-    <?php if($row['status']==1): ?>
-
-<span class="badge bg-success">
-
-Hiển thị
-
-</span>
-
-<?php else: ?>
-
-<span class="badge bg-danger">
-
-Ẩn
-
-</span>
-
-<?php endif; ?>
-
-</td>
-
-<td>
-
-<a
-href="show.php?id=<?= $row['id']; ?>"
-class="btn btn-info btn-sm">
-
-<i class="bi bi-eye"></i>
-
-</a>
-
-<a
-href="edit.php?id=<?= $row['id']; ?>"
-class="btn btn-warning btn-sm">
-
-<i class="bi bi-pencil-square"></i>
-
-</a>
-
-<a
-href="delete.php?id=<?= $row['id']; ?>"
-class="btn btn-danger btn-sm"
-onclick="return confirm('Bạn có chắc muốn xóa FAQ này?')">
-
-<i class="bi bi-trash"></i>
-
-</a>
-
-</td>
-
-</tr>
-
-<?php endforeach; ?>
-
-<?php else: ?>
-
-<tr>
-
-<td colspan="6" class="text-center py-5">
-
-<i class="bi bi-question-circle display-5 text-secondary"></i>
-
-<p class="mt-3 mb-0">
-
-Chưa có dữ liệu FAQ.
-
-</p>
-
-</td>
-
-</tr>
-
-<?php endif; ?>
-
-</tbody>
-
-</table>
-
-</div>
-
-</div>
-
-<?php if($totalPage>1): ?>
-
-<nav class="mt-4">
-
-<ul class="pagination justify-content-center">
-
-<li class="page-item <?= $page==1?'disabled':''; ?>">
-
-<a
-class="page-link"
-href="?page=<?= $page-1 ?>&keyword=<?= urlencode($keyword) ?>&category=<?= $category ?>&status=<?= $status; ?>">
-
-<i class="bi bi-chevron-left"></i>
-
-</a>
-
-</li>
-
-<?php
-
-for($i=1;$i<=$totalPage;$i++):
-
-?>
-
-<li class="page-item <?= $page==$i?'active':''; ?>">
-
-<a
-class="page-link"
-href="?page=<?= $i ?>&keyword=<?= urlencode($keyword) ?>&category=<?= $category ?>&status=<?= $status; ?>">
-
-<?= $i ?>
-
-</a>
-
-</li>
-
-<?php endfor; ?>
-<li class="page-item <?= $page==$totalPage?'disabled':''; ?>">
-
-<a
-class="page-link"
-href="?page=<?= $page+1 ?>&keyword=<?= urlencode($keyword) ?>&category=<?= $category ?>&status=<?= $status; ?>">
-
-<i class="bi bi-chevron-right"></i>
-
-</a>
-
-</li>
-
-</ul>
-
-</nav>
-
-<?php endif; ?>
-
-</div>
-
-<script
-src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
-</script>
-
-<script>
-
-document.addEventListener("DOMContentLoaded",function(){
-
-const rows=document.querySelectorAll("tbody tr");
-
-rows.forEach(function(row){
-
-row.addEventListener("mouseenter",function(){
-
-this.classList.add("table-active");
-
-});
-
-row.addEventListener("mouseleave",function(){
-
-this.classList.remove("table-active");
-
-});
-
-});
-
-});
-
-</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
-
 </html>

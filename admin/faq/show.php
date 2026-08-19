@@ -27,7 +27,7 @@ f.*,
 c.category_name
 FROM faqs f
 LEFT JOIN categories c
-ON f.category_id=c.id
+ON f.field_id=c.id
 WHERE f.id=?
 LIMIT 1
 ";

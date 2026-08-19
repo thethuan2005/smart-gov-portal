@@ -1,0 +1,302 @@
+body{
+    background:#f5f7fb;
+}
+
+.accordion-item{
+    border:none;
+    border-radius:16px;
+    overflow:hidden;
+    margin-bottom:18px;
+    background:#fff;
+}
+
+.accordion-button{
+    background:#fff;
+    padding:22px;
+    box-shadow:none!important;
+}
+
+.accordion-button:not(.collapsed){
+    background:#eef5ff;
+    color:#0d6efd;
+}
+
+.accordion-button:focus{
+    box-shadow:none;
+}
+
+.accordion-button::after{
+    transform:scale(.9);
+}
+
+.accordion-body{
+    background:#fff;
+    padding:25px;
+}
+
+.guide-content{
+    line-height:1.9;
+    color:#444;
+    font-size:15px;
+}
+
+.guide-content p{
+    margin-bottom:15px;
+}
+
+.guide-content ul{
+    margin-left:20px;
+}
+
+.guide-content li{
+    margin-bottom:8px;
+}
+
+.alert-light{
+    background:#f8fbff;
+}
+
+.badge{
+    font-size:13px;
+}
+
+.bg-primary{
+    background:linear-gradient(135deg,#0d6efd,#4f8dfc)!important;
+}
+
+.input-group-lg .form-control{
+    border-radius:50px 0 0 50px;
+}
+
+.input-group-lg .btn{
+    border-radius:0 50px 50px 0;
+}
+
+.accordion-item:hover{
+    transform:translateY(-2px);
+    transition:.25s;
+    box-shadow:0 8px 24px rgba(0,0,0,.08);
+}
+
+.summary-box{
+    background:#f8f9fa;
+    border-left:5px solid #0d6efd;
+    padding:15px;
+    border-radius:8px;
+}
+
+@media(max-width:768px){
+
+.accordion-button{
+    padding:18px;
+}
+
+.guide-content{
+    font-size:14px;
+}
+
+}
+/* ===================================================
+   1. BẢNG MÀU & CHUẨN HÓA FONT CHỮ
+   =================================================== */
+:root {
+    --primary-color: #0d6efd;
+    --primary-hover: #0b5ed7;
+    --bg-light: #f8f9fa;
+    --text-main: #2b3035;
+    --border-radius-lg: 16px;
+    --border-radius-sm: 10px;
+    --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 10px 30px rgba(13, 110, 253, 0.12);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    background-color: #f4f6f9;
+    color: var(--text-main);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ===================================================
+   2. HIỆU ỨNG NẠP TRANG (FADE IN PAGE)
+   =================================================== */
+.container {
+    animation: fadeInPage 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================================================
+   3. NÂNG CẤP CARD & SIDEBAR (Giao diện thẻ)
+   =================================================== */
+.card {
+    border: 1px solid rgba(0, 0, 0, 0.04) !important;
+    border-radius: var(--border-radius-lg) !important;
+    box-shadow: var(--shadow-subtle) !important;
+    transition: var(--transition-smooth);
+    background: #ffffff;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-hover) !important;
+}
+
+.card-header {
+    border-top-left-radius: var(--border-radius-lg) !important;
+    border-top-right-radius: var(--border-radius-lg) !important;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+/* ===================================================
+   4. NÂNG CẤP ACCORDION (Danh sách thủ tục mượt)
+   =================================================== */
+.accordion-item {
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    border-radius: var(--border-radius-lg) !important;
+    box-shadow: var(--shadow-subtle);
+    margin-bottom: 1rem !important;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.accordion-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.accordion-button {
+    border-radius: var(--border-radius-lg) !important;
+    padding: 1.25rem 1.5rem;
+    font-weight: 600;
+    transition: var(--transition-smooth);
+    background-color: #ffffff;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: #f0f7ff;
+    color: var(--primary-color);
+    box-shadow: inset 0 -1px 0 rgba(0,0,0,0.05);
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+}
+
+/* Hiệu ứng xoay icon mượt hơn */
+.accordion-button::after {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-body {
+    padding: 1.5rem;
+    animation: expandFade 0.3s ease-out;
+}
+
+@keyframes expandFade {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================================================
+   5. BỘ LỌC TÌM KIẾM & SELECT BO TRÒN
+   =================================================== */
+.form-select, .form-control {
+    border-radius: var(--border-radius-sm) !important;
+    border: 1px solid #e2e8f0;
+    padding: 0.65rem 1rem;
+    transition: var(--transition-smooth);
+}
+
+.form-select:focus, .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15);
+}
+
+.btn-primary {
+    border-radius: var(--border-radius-sm);
+    padding: 0.65rem 1.25rem;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+/* ===================================================
+   6. BẢNG PHÂN TRANG (PAGINATION) PHONG CÁCH PILL
+   =================================================== */
+.pagination {
+    gap: 6px;
+}
+
+.page-item .page-link {
+    border-radius: 50px !important;
+    padding: 0.5rem 1rem;
+    border: none;
+    color: #495057;
+    font-weight: 500;
+    background-color: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: var(--transition-smooth);
+}
+
+.page-item .page-link:hover {
+    background-color: #e9ecef;
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.35);
+}
+
+.page-item.disabled .page-link {
+    background-color: #f1f3f5;
+    opacity: 0.6;
+}
+
+/* ===================================================
+   7. DANH SÁCH FILE VĂN BẢN SIDEBAR
+   =================================================== */
+.list-group-item {
+    border: none !important;
+    border-bottom: 1px solid #f1f3f5 !important;
+    transition: var(--transition-smooth);
+}
+
+.list-group-item:last-child {
+    border-bottom: none !important;
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+    padding-left: 1.25rem;
+}
+
+.btn-outline-primary, .btn-outline-success {
+    transition: var(--transition-smooth);
+}
+
+.btn-outline-primary:hover, .btn-outline-success:hover {
+    transform: scale(1.1);
+}

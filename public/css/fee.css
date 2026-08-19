@@ -1,0 +1,443 @@
+/*==================================================
+LỆ PHÍ THỦ TỤC HÀNH CHÍNH
+==================================================*/
+
+body{
+
+    background:#f5f7fb;
+
+}
+
+/*==================================================
+BANNER
+==================================================*/
+
+.fee-banner{
+
+    background:linear-gradient(135deg,#0d6efd,#2f80ed);
+
+    padding:70px 0;
+
+    color:#fff;
+
+    margin-bottom:45px;
+
+}
+
+.fee-banner h1{
+
+    font-size:38px;
+
+    font-weight:700;
+
+    margin-bottom:12px;
+
+}
+
+.fee-banner p{
+
+    font-size:18px;
+
+    opacity:.95;
+
+    margin:0;
+
+}
+
+/*==================================================
+CONTENT
+==================================================*/
+
+.fee-page{
+
+    padding-bottom:70px;
+
+}
+
+/*==================================================
+SEARCH
+==================================================*/
+
+.fee-search{
+
+    background:#fff;
+
+    padding:25px;
+
+    border-radius:16px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+    margin-bottom:35px;
+
+}
+
+.fee-search .form-control{
+
+    height:52px;
+
+    border-radius:12px;
+
+    border:1px solid #dbe4f0;
+
+    font-size:16px;
+
+}
+
+.fee-search .form-control:focus{
+
+    border-color:#0d6efd;
+
+    box-shadow:0 0 0 .2rem rgba(13,110,253,.15);
+
+}
+
+.fee-search .btn{
+
+    height:52px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+}
+/*==================================================
+CARD
+==================================================*/
+
+.fee-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:0 12px 35px rgba(0,0,0,.08);
+
+    border:1px solid #e8edf5;
+
+}
+
+/*==================================================
+TABLE
+==================================================*/
+
+.fee-card table{
+
+    margin:0;
+
+}
+
+.fee-card thead{
+
+    background:#0d6efd;
+
+    color:#fff;
+
+}
+
+.fee-card thead th{
+
+    padding:18px 16px;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    border:none;
+
+    white-space:nowrap;
+
+}
+
+.fee-card tbody td{
+
+    padding:18px 16px;
+
+    vertical-align:middle;
+
+    border-color:#edf2f7;
+
+}
+
+.fee-card tbody tr{
+
+    transition:.25s;
+
+}
+
+.fee-card tbody tr:hover{
+
+    background:#f8fbff;
+
+}
+
+/*==================================================
+THỦ TỤC
+==================================================*/
+
+.procedure-title{
+
+    font-size:17px;
+
+    font-weight:700;
+
+    color:#1f2937;
+
+    margin-bottom:6px;
+
+}
+
+.procedure-desc{
+
+    font-size:14px;
+
+    color:#6b7280;
+
+    line-height:1.6;
+
+}
+
+/*==================================================
+BADGE LĨNH VỰC
+==================================================*/
+
+.badge.bg-primary{
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+/*==================================================
+BADGE LỆ PHÍ
+==================================================*/
+
+.badge-fee{
+
+    display:inline-block;
+
+    background:#fff3cd;
+
+    color:#856404;
+
+    padding:8px 16px;
+
+    border-radius:30px;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    border:1px solid #ffe08a;
+
+}
+
+.badge-fee-free{
+
+    display:inline-block;
+
+    background:#d1f7dc;
+
+    color:#198754;
+
+    padding:8px 16px;
+
+    border-radius:30px;
+
+    font-size:14px;
+
+    font-weight:700;
+
+    border:1px solid #9be7b4;
+
+}
+
+/*==================================================
+EMPTY DATA
+==================================================*/
+
+.fee-card h5{
+
+    color:#6b7280;
+
+    font-weight:600;
+
+    margin-top:10px;
+
+}
+
+/*==================================================
+HOVER
+==================================================*/
+
+.fee-card tbody tr:hover .procedure-title{
+
+    color:#0d6efd;
+
+}
+
+.fee-card tbody tr:hover .badge-fee{
+
+    transform:scale(1.05);
+
+}
+
+.fee-card tbody tr:hover .badge-fee-free{
+
+    transform:scale(1.05);
+
+}
+
+.badge-fee,
+
+.badge-fee-free{
+
+    transition:.25s;
+
+}
+
+/*==================================================
+RESPONSIVE
+==================================================*/
+
+@media(max-width:992px){
+
+.fee-banner{
+
+    padding:55px 0;
+
+}
+
+.fee-banner h1{
+
+    font-size:30px;
+
+}
+
+.fee-search{
+
+    padding:20px;
+
+}
+
+.fee-search .btn{
+
+    margin-top:12px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.fee-banner{
+
+    text-align:center;
+
+}
+
+.fee-banner h1{
+
+    font-size:26px;
+
+}
+
+.fee-banner p{
+
+    font-size:15px;
+
+}
+
+.fee-card{
+
+    border-radius:12px;
+
+}
+
+.fee-card thead th{
+
+    font-size:14px;
+
+    padding:14px 10px;
+
+}
+
+.fee-card tbody td{
+
+    font-size:14px;
+
+    padding:14px 10px;
+
+}
+
+.procedure-title{
+
+    font-size:15px;
+
+}
+
+.procedure-desc{
+
+    font-size:13px;
+
+}
+
+.badge-fee,
+
+.badge-fee-free{
+
+    font-size:12px;
+
+    padding:6px 12px;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.fee-page{
+
+    padding-bottom:40px;
+
+}
+
+.fee-search{
+
+    padding:16px;
+
+}
+
+.fee-search .form-control{
+
+    height:46px;
+
+    font-size:14px;
+
+}
+
+.fee-search .btn{
+
+    height:46px;
+
+}
+
+.fee-card{
+
+    overflow-x:auto;
+
+}
+
+table{
+
+    min-width:700px;
+
+}
+
+}

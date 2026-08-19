@@ -1,0 +1,165 @@
+/* ===============================
+ABOUT PAGE
+================================ */
+
+.content{
+    padding:25px;
+    background:#f5f7fb;
+    min-height:100vh;
+}
+
+/* Card */
+
+.card{
+    border:none;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 3px 15px rgba(0,0,0,.08);
+}
+
+.card-header{
+    background:#0d6efd;
+    color:#fff;
+    padding:15px 20px;
+    font-size:18px;
+    font-weight:600;
+}
+
+.card-body{
+    background:#fff;
+    padding:25px;
+}
+
+/* Form */
+
+.form-label{
+    font-weight:600;
+    color:#495057;
+    margin-bottom:8px;
+}
+
+.form-control{
+
+    border-radius:8px;
+
+    border:1px solid #ced4da;
+
+    height:46px;
+
+    transition:.25s;
+
+}
+
+.form-control:focus{
+
+    border-color:#0d6efd;
+
+    box-shadow:0 0 0 .15rem rgba(13,110,253,.2);
+
+}
+
+textarea.form-control{
+
+    min-height:140px;
+
+    resize:vertical;
+
+}
+
+/* Images */
+
+img{
+
+    max-width:100%;
+
+    border-radius:10px;
+
+}
+
+.img-thumbnail{
+
+    border-radius:10px;
+
+    margin-bottom:15px;
+
+}
+
+.border{
+
+    border-radius:10px!important;
+
+}
+
+/* Alert */
+
+.alert{
+
+    border-radius:10px;
+
+}
+
+/* Button */
+
+.btn-primary{
+
+    padding:10px 30px;
+
+    border-radius:8px;
+
+    font-weight:600;
+
+}
+
+.btn-lg{
+
+    padding:12px 35px;
+
+}
+
+/* Table */
+
+table{
+
+    width:100%;
+
+}
+
+th{
+
+    font-weight:600;
+
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+
+    .content{
+
+        padding:15px;
+
+    }
+
+    .card-body{
+
+        padding:18px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .card-header{
+
+        font-size:16px;
+
+    }
+
+    .btn-lg{
+
+        width:100%;
+
+    }
+
+}

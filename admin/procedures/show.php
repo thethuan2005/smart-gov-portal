@@ -33,7 +33,7 @@ FROM procedures p
 
 LEFT JOIN categories c
 
-ON p.category_id=c.id
+ON p.field_id=c.id
 
 WHERE p.id=?
 

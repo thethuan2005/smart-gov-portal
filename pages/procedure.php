@@ -1,4 +1,5 @@
 <?php
+
 $pageTitle = "Thủ tục hành chính";
 
 require_once "../config/database.php";
@@ -50,7 +51,7 @@ if ($keyword != '') {
 
 if ($category > 0) {
 
-    $where .= " AND p.category_id = ? ";
+    $where .= " AND p.field_id = ? ";
 
     $params[] = $category;
 }
@@ -59,26 +60,16 @@ if ($category > 0) {
    DANH SÁCH THỦ TỤC
 =========================== */
 
+// SỬA: JOIN đúng bảng administrative_fields để lấy tên Lĩnh vực (Hộ tịch, Đất đai, Chứng thực...)
 $sql = "
-
 SELECT
-
-p.*,
-
-c.category_name
-
+    p.*,
+    af.name AS category_name
 FROM procedures p
-
-LEFT JOIN categories c
-
-ON p.category_id = c.id
-
+LEFT JOIN administrative_fields af ON p.field_id = af.id
 $where
-
 ORDER BY p.created_at DESC
-
 LIMIT $limit OFFSET $offset
-
 ";
 
 $stmt = $conn->prepare($sql);
@@ -91,13 +82,9 @@ $procedures = $stmt->fetchAll(PDO::FETCH_ASSOC);
 =========================== */
 
 $countSql = "
-
 SELECT COUNT(*)
-
 FROM procedures p
-
 $where
-
 ";
 
 $stmt = $conn->prepare($countSql);
@@ -108,19 +95,15 @@ $totalRows = $stmt->fetchColumn();
 $totalPages = ceil($totalRows / $limit);
 
 /* ===========================
-   DANH MỤC
+   DANH MỤC LĨNH VỰC THỦ TỤC HÀNH CHÍNH
 =========================== */
 
+// SỬA: Lấy từ bảng administrative_fields thay vì bảng categories
 $categories = $conn->query("
-
 SELECT *
-
-FROM categories
-
-WHERE status = 1
-
-ORDER BY category_name ASC
-
+FROM administrative_fields
+WHERE status = 'active'
+ORDER BY sort_order ASC, name ASC
 ")->fetchAll(PDO::FETCH_ASSOC);
 
 /* ===========================
@@ -139,11 +122,11 @@ require_once "../includes/navbar.php";
             <div class="col-lg-8">
 
                 <h1 class="display-5 fw-bold mb-3">
-                    Thủ tục hành chính
+                    Thủ tục 
                 </h1>
 
                 <p class="lead mb-0">
-                    Tra cứu thông tin thủ tục hành chính, hồ sơ, thời gian giải quyết,
+                    Tra cứu thông tin thủ tục hồ sơ, thời gian giải quyết,
                     lệ phí và biểu mẫu một cách nhanh chóng.
                 </p>
 
@@ -196,7 +179,7 @@ require_once "../includes/navbar.php";
                                 value="<?= $cat['id'] ?>"
                                 <?= $category == $cat['id'] ? 'selected' : '' ?>>
 
-                                <?= htmlspecialchars($cat['category_name']) ?>
+                                <?= htmlspecialchars($cat['name']) ?>
 
                             </option>
 
@@ -252,7 +235,7 @@ require_once "../includes/navbar.php";
                     <div class="d-flex justify-content-between align-items-center mb-3">
 
                         <span class="badge bg-primary px-3 py-2">
-                            <?= htmlspecialchars($row['category_name']) ?>
+                            <?= htmlspecialchars($row['category_name'] ?? 'Thủ tục hành chính') ?>
                         </span>
 
                         <?php if ($row['status'] == 1): ?>
@@ -384,7 +367,7 @@ require_once "../includes/navbar.php";
 
         <i class="bi bi-search display-4 d-block mb-3"></i>
 
-        <h4>Không tìm thấy thủ tục hành chính</h4>
+        <h4>Không tìm thấy thủ tục</h4>
 
         <p class="mb-0">
 

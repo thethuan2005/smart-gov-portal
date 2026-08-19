@@ -1,0 +1,591 @@
+/* =====================================================
+   DEPARTMENTS PAGE
+===================================================== */
+
+body{
+    background:#f4f6f9;
+    font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+    color:#333;
+}
+
+/* ==========================================
+Banner
+========================================== */
+
+.department-banner{
+
+    background:linear-gradient(135deg,#0d6efd,#0a58ca);
+
+    color:#fff;
+
+    padding:70px 0;
+
+    margin-bottom:35px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+
+}
+
+.department-banner h1{
+
+    font-size:38px;
+
+    font-weight:700;
+
+    margin-bottom:15px;
+
+}
+
+.department-banner p{
+
+    font-size:18px;
+
+    opacity:.95;
+
+    max-width:700px;
+
+}
+
+
+/* ==========================================
+Card chung
+========================================== */
+
+.page-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    margin-bottom:30px;
+
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+
+}
+
+.page-card h3{
+
+    color:#0d6efd;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+
+}
+
+
+/* ==========================================
+Thống kê
+========================================== */
+
+.stats-row{
+
+    margin-top:20px;
+
+}
+
+.stat-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    text-align:center;
+
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+    height:100%;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.stat-card i{
+
+    font-size:40px;
+
+    color:#0d6efd;
+
+    margin-bottom:15px;
+
+}
+
+.stat-card h2{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:#198754;
+
+}
+
+.stat-card p{
+
+    margin:0;
+
+    font-weight:600;
+
+    color:#666;
+
+}
+
+
+/* ==========================================
+Card đơn vị
+========================================== */
+
+.department-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    transition:.3s;
+
+    height:100%;
+
+}
+
+.department-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.15);
+
+}
+
+
+/* Header */
+
+.department-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:20px;
+
+    background:#0d6efd;
+
+    color:#fff;
+
+}
+
+.department-header h4{
+
+    margin:0;
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+.department-header span{
+
+    opacity:.9;
+
+}
+
+.department-icon{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.15);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.department-icon i{
+
+    font-size:28px;
+
+}
+/* ==========================================
+Thông tin người phụ trách
+========================================== */
+
+.department-body{
+
+    padding:25px;
+
+    display:flex;
+
+    gap:20px;
+
+    align-items:center;
+
+}
+
+.manager-avatar{
+
+    width:100px;
+
+    height:100px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:4px solid #e9ecef;
+
+    flex-shrink:0;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
+.manager-info{
+
+    flex:1;
+
+}
+
+.manager-info h5{
+
+    margin-bottom:8px;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:#0d6efd;
+
+}
+
+.manager-info .position{
+
+    color:#198754;
+
+    font-weight:600;
+
+    margin-bottom:12px;
+
+}
+
+.manager-info p{
+
+    margin-bottom:8px;
+
+    color:#555;
+
+    font-size:15px;
+
+}
+
+.manager-info i{
+
+    width:22px;
+
+    color:#0d6efd;
+
+}
+
+
+/* ==========================================
+Footer card
+========================================== */
+
+.department-footer{
+
+    border-top:1px solid #eee;
+
+    padding:18px;
+
+    text-align:right;
+
+    background:#fafafa;
+
+}
+
+.department-footer .btn{
+
+    border-radius:30px;
+
+    padding:8px 22px;
+
+    font-weight:600;
+
+}
+
+.department-footer .btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+
+/* ==========================================
+Sidebar
+========================================== */
+
+.sidebar-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    margin-bottom:25px;
+
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+
+}
+
+.sidebar-card h4{
+
+    color:#0d6efd;
+
+    font-size:22px;
+
+    margin-bottom:20px;
+
+    font-weight:700;
+
+}
+
+.sidebar-card ul{
+
+    list-style:none;
+
+    padding:0;
+
+    margin:0;
+
+}
+
+.sidebar-card ul li{
+
+    padding:12px 0;
+
+    border-bottom:1px solid #eee;
+
+}
+
+.sidebar-card ul li:last-child{
+
+    border-bottom:none;
+
+}
+
+.sidebar-card i{
+
+    width:25px;
+
+    color:#0d6efd;
+
+}
+
+.sidebar-card p{
+
+    margin-bottom:12px;
+
+    color:#555;
+
+}
+
+
+/* ==========================================
+Hiệu ứng chung
+========================================== */
+
+a{
+
+    text-decoration:none;
+
+}
+
+.card{
+
+    border:none;
+
+}
+
+.table{
+
+    margin-bottom:0;
+
+}
+
+img{
+
+    max-width:100%;
+
+}
+
+
+/* ==========================================
+Responsive Tablet
+========================================== */
+
+@media (max-width:991px){
+
+.department-body{
+
+    flex-direction:column;
+
+    text-align:center;
+
+}
+
+.manager-info{
+
+    margin-top:15px;
+
+}
+
+.department-header{
+
+    flex-direction:column;
+
+    text-align:center;
+
+}
+
+.department-icon{
+
+    margin-bottom:10px;
+
+}
+
+}
+
+
+/* ==========================================
+Responsive Mobile
+========================================== */
+
+@media (max-width:768px){
+
+.department-banner{
+
+    padding:45px 20px;
+
+}
+
+.department-banner h1{
+
+    font-size:28px;
+
+}
+
+.department-banner p{
+
+    font-size:16px;
+
+}
+
+.page-card{
+
+    padding:20px;
+
+}
+
+.stat-card{
+
+    margin-bottom:20px;
+
+}
+
+.department-card{
+
+    margin-bottom:20px;
+
+}
+
+.manager-avatar{
+
+    width:90px;
+
+    height:90px;
+
+}
+
+.manager-info h5{
+
+    font-size:18px;
+
+}
+
+.department-footer{
+
+    text-align:center;
+
+}
+
+.department-footer .btn{
+
+    width:100%;
+
+}
+
+.sidebar-card{
+
+    margin-top:20px;
+
+}
+
+}
+
+
+/* ==========================================
+Desktop lớn
+========================================== */
+
+@media (min-width:1400px){
+
+.container{
+
+    max-width:1350px;
+
+}
+
+}
+
+
+/* ==========================================
+Animation
+========================================== */
+
+.department-card,
+.stat-card,
+.sidebar-card{
+
+    transition:all .3s ease;
+
+}
+
+.department-card:hover,
+.stat-card:hover,
+.sidebar-card:hover{
+
+    transform:translateY(-5px);
+
+}

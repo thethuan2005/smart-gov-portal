@@ -35,7 +35,7 @@ rel="stylesheet">
 
 <link
 rel="stylesheet"
-href="/smart-gov-portal/assets/css/style.css">
+href="/smart-gov-portal/public/css/style.css">
 
 <link
 rel="stylesheet"

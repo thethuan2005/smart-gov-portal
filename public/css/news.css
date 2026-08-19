@@ -1,0 +1,430 @@
+/* ==========================
+   HERO
+========================== */
+
+.news-hero{
+    background:linear-gradient(135deg,#0d6efd,#0b5ed7);
+    color:#fff;
+}
+
+.news-hero h1{
+    font-weight:700;
+}
+
+.news-hero p{
+    max-width:700px;
+}
+
+/* ==========================
+   CARD CHUNG
+========================== */
+
+.card{
+    border:none;
+    border-radius:18px;
+    overflow:hidden;
+    transition:.35s;
+    box-shadow:0 .4rem 1rem rgba(0,0,0,.08);
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 1rem 2rem rgba(0,0,0,.15);
+
+}
+
+/* ==========================
+   SIDEBAR
+========================== */
+
+.col-lg-4{
+
+    position:sticky;
+
+    top:90px;
+
+    align-self:flex-start;
+
+}
+
+.card-body h4{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+
+}
+
+/* ==========================
+   THỦ TỤC
+========================== */
+
+.badge{
+
+    font-size:13px;
+
+    padding:8px 14px;
+
+    border-radius:50px;
+
+}
+
+.card h4{
+
+    font-size:21px;
+
+    line-height:1.5;
+
+    margin-bottom:15px;
+
+}
+
+.card h5{
+
+    font-size:18px;
+
+    line-height:1.4;
+
+}
+
+.card p{
+
+    color:#6c757d;
+
+    line-height:1.7;
+
+}
+
+/* ==========================
+   INFO BOX
+========================== */
+
+.border.rounded{
+
+    border-radius:12px!important;
+
+    transition:.3s;
+
+}
+
+.border.rounded:hover{
+
+    background:#f8f9fa;
+
+}
+
+/* ==========================
+   BUTTON
+========================== */
+
+.btn{
+
+    border-radius:30px;
+
+    font-weight:600;
+
+}
+
+.btn-primary{
+
+    background:#0d6efd;
+
+    border:none;
+
+}
+
+.btn-primary:hover{
+
+    background:#0b5ed7;
+
+}
+
+.btn-outline-primary:hover{
+
+    color:#fff;
+
+}
+
+/* ==========================
+   SIDEBAR LIST
+========================== */
+
+.list-group-item{
+
+    border:none;
+
+    padding:14px 0;
+
+}
+
+.list-group-item a{
+
+    color:#212529;
+
+    font-weight:500;
+
+}
+
+.list-group-item a:hover{
+
+    color:#0d6efd;
+
+}
+
+/* ==========================
+   TIN TỨC
+========================== */
+
+.news-item{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-bottom:20px;
+
+    padding-bottom:20px;
+
+    border-bottom:1px solid #eee;
+
+}
+
+.news-item:last-child{
+
+    border-bottom:none;
+
+    margin-bottom:0;
+
+    padding-bottom:0;
+
+}
+
+.news-item img{
+
+    width:95px;
+
+    height:75px;
+
+    object-fit:cover;
+
+    border-radius:10px;
+
+    flex-shrink:0;
+
+}
+
+.news-item h6{
+
+    margin-bottom:6px;
+
+    font-size:15px;
+
+    line-height:1.4;
+
+    color:#212529;
+
+}
+
+.news-item h6:hover{
+
+    color:#0d6efd;
+
+}
+
+.news-item small{
+
+    color:#999;
+
+}
+
+/* ==========================
+   THỦ TỤC MỚI
+========================== */
+
+.latest-procedure{
+
+    padding-bottom:18px;
+
+    margin-bottom:18px;
+
+    border-bottom:1px solid #eee;
+
+}
+
+.latest-procedure:last-child{
+
+    border:none;
+
+    margin-bottom:0;
+
+    padding-bottom:0;
+
+}
+
+.latest-procedure a{
+
+    color:#212529;
+
+    font-weight:600;
+
+    text-decoration:none;
+
+}
+
+.latest-procedure a:hover{
+
+    color:#0d6efd;
+
+}
+
+/* ==========================
+   PAGINATION
+========================== */
+
+.pagination .page-link{
+
+    border:none;
+
+    color:#0d6efd;
+
+    margin:0 4px;
+
+    border-radius:10px;
+
+}
+
+.pagination .page-item.active .page-link{
+
+    background:#0d6efd;
+
+    color:#fff;
+
+}
+
+/* ==========================
+   SEARCH
+========================== */
+
+.form-control,
+.form-select{
+
+    border-radius:12px;
+
+    padding:12px;
+
+    border:1px solid #dee2e6;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    box-shadow:0 0 0 .25rem rgba(13,110,253,.15);
+
+    border-color:#0d6efd;
+
+}
+
+/* ==========================
+   FEATURED CARD
+========================== */
+
+.featured-card{
+
+    position:relative;
+
+}
+
+.featured-card .badge{
+
+    position:absolute;
+
+    top:15px;
+
+    left:15px;
+
+}
+
+.featured-card img{
+
+    height:180px;
+
+    width:100%;
+
+    object-fit:cover;
+
+}
+
+/* ==========================
+   SECTION TITLE
+========================== */
+
+.section-title{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    margin-bottom:30px;
+
+    color:#212529;
+
+}
+
+.section-title i{
+
+    color:#0d6efd;
+
+    margin-right:10px;
+
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:991px){
+
+    .col-lg-4{
+
+        position:static;
+
+        margin-top:40px;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .card h4{
+
+        font-size:18px;
+
+    }
+
+    .news-item{
+
+        flex-direction:column;
+
+    }
+
+    .news-item img{
+
+        width:100%;
+
+        height:180px;
+
+    }
+
+    .section-title{
+
+        font-size:24px;
+
+    }
+
+}
